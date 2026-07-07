@@ -1,9 +1,9 @@
-
 <!DOCTYPE html>
 <html>
 	<head>
 		<title>Mushroom Robot</title>
 		<link rel="icon" href="mr_icon.png">
+        <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
 
 		<style>
 			html, body {
@@ -11,6 +11,8 @@
 				min-height: 100%;
 				background-color: #33CCCC;
 				margin: 0;
+                /* 防止按钮按下导致页面出现滚动条抖动 */
+                overflow: hidden; 
 			}
 			.hi {
 				background-position: center;
@@ -27,10 +29,85 @@
 				
 				position: absolute;
 				
-				top: 50%;
+                /* 稍微往上移一点，给下方的按钮排留出充足空间 */
+				top: 45%; 
 				left: 50%;
 				transform: translate(-50%, -50%);
 			}
+			
+            /* --- 按钮容器样式 (Flexbox水平排列) --- */
+			.menu-container {
+				position: absolute;
+				top: 80%;
+				left: 50%;
+				transform: translate(-50%, -50%);
+                
+                display: flex;
+                flex-direction: row;
+                gap: 20px; /* 按钮之间的间隔 */
+                justify-content: center;
+                flex-wrap: wrap; /* 屏幕较窄时自动换行 */
+                width: 90%;
+			}
+
+            /* --- 游戏卡通按钮通用样式 --- */
+            .game-btn {
+                font-family: 'Fredoka One', 'Comic Sans MS', cursive, sans-serif;
+                font-size: 1.5rem;
+                color: white;
+                text-decoration: none;
+                
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px; /* 图标和文字的间距 */
+                
+                padding: 12px 25px;
+                border-radius: 15px; /* 圆角 */
+                border: 3px solid rgba(0, 0, 0, 0.2); /* 半透明边框增加立体感 */
+                
+                text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.3); /* 文字阴影 */
+                transition: all 0.1s ease; /* 动画过渡效果 */
+                user-select: none; /* 防止文字被意外选中 */
+            }
+
+            /* --- 分别为四个按钮设置不同的颜色和对应的 3D 阴影 --- */
+            /* 参数: 0px X轴偏移, 8px Y轴偏移(阴影厚度), 0px 模糊度, 颜色 */
+            .btn-start {
+                background-color: #FF5722; 
+                box-shadow: 0 8px 0 #D84315, 0 15px 20px rgba(0,0,0,0.2);
+            }
+            .btn-wiki {
+                background-color: #4CAF50;
+                box-shadow: 0 8px 0 #2E7D32, 0 15px 20px rgba(0,0,0,0.2);
+            }
+            .btn-code {
+                background-color: #2196F3;
+                box-shadow: 0 8px 0 #1565C0, 0 15px 20px rgba(0,0,0,0.2);
+            }
+            .btn-shop {
+                background-color: #9C27B0;
+                box-shadow: 0 8px 0 #6A1B9A, 0 15px 20px rgba(0,0,0,0.2);
+            }
+
+            /* 鼠标悬停时的提亮效果 */
+            .btn-start:hover { background-color: #FF7043; }
+            .btn-wiki:hover { background-color: #66BB6A; }
+            .btn-code:hover { background-color: #42A5F5; }
+            .btn-shop:hover { background-color: #AB47BC; }
+
+            /* --- 核心动画：按下弹起效果 (:active) --- */
+            .game-btn:active {
+                /* 元素向下位移8px，抵消掉底部的厚度阴影 */
+                transform: translateY(8px); 
+            }
+            
+            /* 按下时，将原本厚度为8px的阴影改为0px，实现被"压扁"的视觉效果 */
+            .btn-start:active { box-shadow: 0 0px 0 #D84315, 0 5px 10px rgba(0,0,0,0.2); }
+            .btn-wiki:active { box-shadow: 0 0px 0 #2E7D32, 0 5px 10px rgba(0,0,0,0.2); }
+            .btn-code:active { box-shadow: 0 0px 0 #1565C0, 0 5px 10px rgba(0,0,0,0.2); }
+            .btn-shop:active { box-shadow: 0 0px 0 #6A1B9A, 0 5px 10px rgba(0,0,0,0.2); }
+
 		</style>
 	</head>
 
@@ -39,5 +116,14 @@
 		<script>
 			console.log('Greetings, earthling!');
 		</script>
+		
+        <div class="menu-container">
+<div class="menu-container">
+    <a href="./start/" class="game-btn btn-start">🚀 START</a>
+    <a href="./wiki/" class="game-btn btn-wiki">📖 WIKI</a>
+    <a href="./code/index.html" class="game-btn btn-code">💻 CODE</a>
+    <a href="./shop/" class="game-btn btn-shop">🛒 SHOP</a>
+</div>
+        </div>
 	</body>
 </html>
